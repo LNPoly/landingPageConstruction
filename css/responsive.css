@@ -1,0 +1,103 @@
+/* --- RESPONSIVE DESIGN --- */
+
+/* Tablets y pantallas medianas (Menos de 992px) */
+@media (max-width: 992px) {
+    section {
+        padding: 60px 5%; 
+    }
+    
+    .services h2, .proyectos h2, .cotizar h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Celulares (Menos de 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem 1%;
+    }
+
+    .logo a {
+        font-size: 1rem; 
+    }
+
+    /* Ajuste de Grillas */
+    .grid-services, .grid-projects {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+
+    section {
+        height: auto;
+        padding: 100px 5% 60px 5%;
+    }
+
+    /*hero*/
+    .container-slides {
+        width: 100%; 
+        margin-left: 0;
+        flex-direction: column; 
+        height: 100vh;
+    }
+
+    /* Ocultamos los bloques naranja vacíos de los extremos en móviles */
+    .slide:first-child,
+    .slide:last-child {
+        display: none;
+    }
+
+    .slide {
+        transform: skewX(0deg); 
+        border-right: none;
+        border-bottom: 2px solid #fff;
+    }
+
+    .slide img {
+        width: 100%;
+        left: 0;
+        transform: skewX(0deg); 
+    }
+
+    .slide-content {
+        
+        transform: translate(-50%, -50%) skewX(0deg);
+        width: 90%;
+    }
+
+    .slide h2 {
+        font-size: 1.5rem;
+        white-space: normal; 
+    }
+
+    /* Ajuste de estados activos en móvil */
+    .slide.active {
+        flex: 3; 
+    }
+
+
+    .card, .project-card {
+        padding: 1.5rem;
+    }
+
+    /* Formulario al 100% de ancho */
+    .contact-form {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    footer {
+        position: relative; 
+        width: 100%;
+    }
+}
+
+/* Pantallas muy pequeñas (Menos de 480px) */
+@media (max-width: 480px) {
+    .nosotros h2, .services h2, .proyectos h2, .cotizar h2 {
+        font-size: 1.7rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+}

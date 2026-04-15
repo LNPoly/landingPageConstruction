@@ -1,0 +1,136 @@
+.hero {
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #ffb400;
+}
+
+.container-slides {
+    display: flex;
+    width: 130%; 
+    height: 100%;
+    /* margin-left: -10%; */
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--secondary);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover { 
+    background: #e6b800;
+    transform: translateY(-3px); 
+}
+
+
+/* --- ESTRUCTURA DE SLIDE --- */
+.slide {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    transform: skewX(-25deg); 
+    transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    border-right: 3px solid #fff;
+}
+
+.slide img {
+    position: absolute;
+    top: 0;
+    left: -100%; 
+    width: 300%; 
+    height: 100%;
+    object-fit: cover; 
+    transform: skewX(25deg); /* Efecto espejo para enderezar la imagen */
+    transition: transform 0.6s ease, filter 0.6s ease;
+    filter: brightness(0.6); /* Oscurece la imagen para resaltar el texto */
+}
+
+/* --- CONTENIDO DEL TEXTO --- */
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) skewX(25deg); /* Endereza el texto */
+    text-align: center;
+    color: #fff;
+    width: 100%;
+    pointer-events: none; /* Permite que el click pase a la slide */
+}
+
+.slide h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.slide-desc {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* --- ESTADOS --- */
+.slide.active {
+    flex: 5;
+}
+
+.slide.active .slide-desc {
+    opacity: 1;
+}
+
+.slide.active img {
+    filter: brightness(0.8);
+}
+
+.slide:hover:not(.active) img {
+    filter: brightness(0.9);
+}
+
+/* Quitamos el borde a la última imagen */
+.slide:last-child {
+    border-right: none;
+}
+
+.slide:first-child,
+.slide:last-child {
+    flex: 2;
+    background-color: #ffb400;
+    cursor: default; 
+    pointer-events: none; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* patrón de líneas de construcción a los bloques de sostén */
+.slide:first-child::after,
+.slide:last-child::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    
+    transform: skewX(25deg);
+}
+
+/* --- AJUSTE DE LOS SLIDES ACTIVOS --- */
+
+.slide:not(:first-child):not(:last-child):hover img {
+    filter: brightness(0.9) sepia(30%);
+}
+
+.slide-content h2 {
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    font-weight: 800;
+}
